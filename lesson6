@@ -1,0 +1,17 @@
+import random 
+import telebot
+import os
+
+
+    # Замени 'TOKEN' на токен твоего бота
+    # Этот токен ты получаешь от BotFather, чтобы бот мог работать
+bot = telebot.TeleBot("")
+
+@bot.message_handler(commands=['start'])
+def send_start(message):
+    bot.reply_to(message, f'Привет! Я твой бот который будет давать тебе задания связвнные c экологией если ты готов просто напиши /go {bot.get_me().first_name}!')
+
+@bot.message_handler(commands=['go'])
+def send_go(message):
+    bot.reply_to(message, f'тебе нужно отсортировать {random.randint(3, 10)} пердметов')
+bot.polling()
